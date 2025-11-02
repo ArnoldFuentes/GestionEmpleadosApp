@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestionEmpleadosApp.MainPage"
+             Title="Lista de Empleados 🧑‍💻">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Agregar" IconImageSource="plus.png" Clicked="AgregarEmpleado_Clicked" Order="Primary" Priority="0"/>
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout>
+
+        <CollectionView x:Name="EmpleadosCollectionView" SelectionMode="None" Margin="10">
+            <CollectionView.EmptyView>
+                <StackLayout Padding="100">
+                    <Label Text="No hay empleados registrados. Presiona 'Agregar' para comenzar." 
+                           FontSize="Medium" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" CornerRadius="10" HasShadow="True">
+                        <Grid ColumnDefinitions="70, Auto, *" RowDefinitions="Auto, Auto, Auto">
+
+                            <Image Grid.RowSpan="3" Source="{Binding FotoBase64, Converter={StaticResource Base64ToImageConverter}}" 
+                                   HeightRequest="60" WidthRequest="60" Aspect="AspectFill" VerticalOptions="Center"/>
+
+                            <BoxView Grid.RowSpan="3" Grid.Column="1" WidthRequest="1" Color="LightGray" Margin="10, 0"/>
+
+                            <Label Grid.Column="2" Text="{Binding Nombre}" FontAttributes="Bold" FontSize="Medium"/>
+
+                            <Label Grid.Row="1" Grid.Column="2" Text="{Binding Puesto}" FontSize="Small" TextColor="Gray"/>
+
+                            <StackLayout Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                                <Label Text="{Binding Fecha_Ingreso, StringFormat='Fecha Ingreso: {0:dd/MM/yyyy}'}" FontSize="Small"/>
+                                <Label Text="{Binding Correo}" FontSize="Small" FontAttributes="Italic"/>
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,23 @@
+<ContentPage x:Class="GestionEmpleadosApp.Pages.AddEmployeePage" 
+             Title="Agregar Empleado 🧑‍💼">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+
+            <Entry x:Name="NombreEntry" Placeholder="Ej: Juan Pérez"/>
+
+            <Entry x:Name="PuestoEntry" Placeholder="Ej: Desarrollador Senior"/>
+
+            <Entry x:Name="CorreoEntry" Placeholder="Ej: juan.perez@empresa.com" Keyboard="Email"/>
+
+            <DatePicker x:Name="FechaIngresoPicker" Format="dd/MM/yyyy" Date="{Binding Source={x:Static Member=DateTime.Today}}"/>
+
+            <Label x:Name="FotoStatusLabel" Text="No se ha seleccionado ninguna foto" 
+                   HorizontalOptions="Center" FontAttributes="Italic" FontSize="Small"/>
+
+            <Image x:Name="FotoPreview" HeightRequest="150" WidthRequest="150" 
+                   Aspect="AspectFill" HorizontalOptions="Center" Margin="0, 10, 0, 10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
